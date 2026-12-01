@@ -18,7 +18,16 @@
   const dist = (k) => `${fmt(k)} km`;
   const snrStr = (s) => `${s > 0 ? "+" : ""}${s} dB`;
   const dbm2w = (d) => { const w = Math.pow(10, (d - 30) / 10); return w >= 1 ? `${+w.toFixed(1)} W` : `${Math.round(w * 1000)} mW`; };
-  const snrColor = (s) => SNR_STEPS[Math.max(0, Math.min(5, Math.floor((s + 30) / 6)))];
+  // Map colour scale. The floor stays at WSPR's decode limit; the top
+  // follows the strongest path in the current results (next 5 dB up,
+  // between +5 and +30) so strong paths don't all share the top colour.
+  const SNR_LO = -30;
+  let snrHi = 5;
+  const snrScaleTop = (vals) => Math.min(30, Math.max(5, Math.ceil(Math.max(-Infinity, ...vals) / 5) * 5));
+  const snrColor = (s) => {
+    const n = SNR_STEPS.length, f = (s - SNR_LO) / (snrHi - SNR_LO);
+    return SNR_STEPS[Math.max(0, Math.min(n - 1, Math.floor(f * n)))];
+  };
   const qrz = (c) => `https://www.qrz.com/db/${encodeURIComponent(c.split("/").find((p) => /\d/.test(p) && p.length > 2) || c)}`;
   const ago = (t) => { const m = Math.round((Date.now() - Date.parse(t.replace(" ", "T") + "Z")) / 60000); return m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago`; };
 
@@ -110,6 +119,9 @@
     $("#t-snr-s").textContent = best ? `${best.other} · ${best.band_label}` : "";
 
     // map
+    snrHi = snrScaleTop(stations.map((st) => st.best));
+    $("#snr-lo").textContent = `\u2212${-SNR_LO} dB`;
+    $("#snr-hi").textContent = snrStr(snrHi);
     pathLayer.clearLayers(); ptLayer.clearLayers();
     const bounds = [];
     const homes = new Map();

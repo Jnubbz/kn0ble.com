@@ -20,6 +20,7 @@ COPY oot/ /usr/share/nginx/html/oot/
 COPY tv/ /usr/share/nginx/html/tv/
 COPY stream/ /usr/share/nginx/html/stream/
 COPY space/ /usr/share/nginx/html/space/
+COPY field/ /usr/share/nginx/html/field/
 
 # curl is in this base image; the healthcheck uses it.
 RUN chown -R nginx:nginx /usr/share/nginx/html /etc/nginx/conf.d/default.conf /etc/nginx/conf.d/space-proxy.inc \

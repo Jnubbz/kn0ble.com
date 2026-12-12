@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KN0BLE -- Field Reports</title>
+  <meta name="description" content="POTA activations by KN0BLE: a map of every contact, the numbers, and photos from the park.">
+  <link rel="canonical" href="https://kn0ble.com/field/">
+  <meta name="theme-color" content="#0a1420">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:title" content="KN0BLE -- Field Reports">
+  <meta property="og:description" content="POTA activations by KN0BLE: a map of every contact, the numbers, and photos from the park.">
+  <meta property="og:url" content="https://kn0ble.com/field/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://kn0ble.com/og.png">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/field/field.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="callsign-mark">KN0BLE<span>Amateur Radio</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/field/" aria-current="page">Field Reports</a></li>
+          <li><a href="/space/">Satellites</a></li>
+          <li><a href="/wspr/">WSPR Spots</a></li>
+          <li><a href="https://qsl.kn0ble.com/photomap" target="_blank" rel="noopener">QSL Photo Map</a></li>
+          <li><a class="nav-cta" href="https://qsl.kn0ble.com" target="_blank" rel="noopener">ADIF Address Extractor</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Field Reports</h1>
+      <p class="tagline">Parks on the Air activations: who heard me, the numbers, and photos from the park.</p>
+    </section>
+    <div id="fr-root"><p class="fr-loading">Loading field reports&hellip;</p></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>KN0BLE &middot; Amateur Radio &middot; <a href="https://qsl.kn0ble.com" target="_blank" rel="noopener">ADIF Address Extractor</a></p>
+  </footer>
+  <script src="/field/field.js"></script>
+  <script>FieldReports.renderList(document.getElementById("fr-root"));</script>
+</body>
+</html>

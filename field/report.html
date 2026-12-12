@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KN0BLE -- Field Report</title>
+  <meta name="description" content="A POTA activation by KN0BLE: map of contacts, stats and photos.">
+  <link rel="canonical" href="https://kn0ble.com/field/">
+  <meta name="theme-color" content="#0a1420">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:title" content="KN0BLE -- Field Report">
+  <meta property="og:description" content="A POTA activation by KN0BLE: map of contacts, stats and photos.">
+  <meta property="og:url" content="https://kn0ble.com/field/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://kn0ble.com/og.png">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/field/field.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="callsign-mark">KN0BLE<span>Amateur Radio</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/field/" aria-current="page">Field Reports</a></li>
+          <li><a href="/space/">Satellites</a></li>
+          <li><a href="/wspr/">WSPR Spots</a></li>
+          <li><a href="https://qsl.kn0ble.com/photomap" target="_blank" rel="noopener">QSL Photo Map</a></li>
+          <li><a class="nav-cta" href="https://qsl.kn0ble.com" target="_blank" rel="noopener">ADIF Address Extractor</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="fr-root"><p class="fr-loading">Loading field report&hellip;</p></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>KN0BLE &middot; Amateur Radio &middot; <a href="https://qsl.kn0ble.com" target="_blank" rel="noopener">ADIF Address Extractor</a></p>
+  </footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/field/field.js"></script>
+  <script>FieldReports.renderReport(document.getElementById("fr-root"));</script>
+</body>
+</html>

@@ -14,6 +14,12 @@ gallery, or log section.
   here are root-relative (`/`, `/css/style.css`) so a miss like
   `/old/station` still loads the stylesheet and the home link.
 - `css/style.css` -- Shared styling (dark theme).
+- `field/` -- Field Reports (POTA activations) at `/field/`: `index.html`
+  lists them, `report.html` serves every `/field/<id>` (nginx rewrite) and
+  draws the map, infographic, photos and log from JSON. Data and photos
+  come from qsl-tracker (`/admin/field` there), proxied by nginx as
+  `/field/api/` and `/field/photos/`. Container only: GitHub Pages has no
+  backend, so the list there just says it couldn't load.
 - `services/wspr/` -- WSPR spot viewer at `/wspr/`. Flask app in its
   own container; see "WSPR viewer" below. Not part of GitHub Pages.
 - `CNAME` -- Tells GitHub Pages to serve this site at `kn0ble.com`.

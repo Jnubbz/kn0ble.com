@@ -322,6 +322,31 @@
 
     var pos = total, playing = false, last = 0, raf = 0, prevPos = total;
 
+    // Camera: start close in on the park, then zoom out only as far as
+    // the contacts heard so far need, so the map grows with the log.
+    var START_ZOOM = 8, flying = false, lastCam = 0;
+    function shownPoints(p) {
+      var out = me ? [me] : [];
+      order.forEach(function (pl) { if (pl.first <= p) out.push(pl.ll); });
+      return out;
+    }
+    function camera(p, animate) {
+      var pts = shownPoints(p);
+      if (!pts.length) return;
+      if (pts.length === 1) {
+        if (!animate) map.setView(pts[0], START_ZOOM, { animate: false });
+        return;
+      }
+      var b = L.latLngBounds(pts);
+      if (!animate) { map.fitBounds(b, { padding: [30, 30], maxZoom: START_ZOOM, animate: false }); return; }
+      if (map.getBounds().pad(-0.08).contains(b)) return;
+      var now = performance.now();
+      if (flying || now - lastCam < 350) return;
+      flying = true; lastCam = now;
+      map.once("moveend", function () { flying = false; render(pos, false); });
+      map.flyToBounds(b, { padding: [30, 30], maxZoom: START_ZOOM, duration: reduce ? 0 : 0.8, easeLinearity: 0.5 });
+    }
+
     function utcAt(p) {
       if (p <= events[0].at) return events[0].real;
       for (var k = 1; k < events.length; k++) {
@@ -341,7 +366,7 @@
       setTimeout(function () { map.removeLayer(m); }, big ? 1600 : 1100);
     }
 
-    function render(p, animate) {
+    function render(p, animate, holdLayers) {
       var shown = 0, states = {}, ents = {}, far = null;
       events.forEach(function (e) {
         if (e.at > p) return;
@@ -353,7 +378,9 @@
       });
       if (animate && me && prevPos < LEAD * 0.3 && p >= LEAD * 0.3) pulse(me, "#6fd3a8", true);
       if (parkMarker) parkMarker.setOpacity(p >= LEAD * 0.3 ? 1 : 0);
-      order.forEach(function (pl) {
+      // Mid-zoom, Leaflet is still scaling the old drawing; redrawing
+      // lines now would put them off their dots. Catch up on moveend.
+      if (!holdLayers) order.forEach(function (pl) {
         var on = pl.first <= p;
         pl.marker.setStyle({ opacity: on ? 1 : 0, fillOpacity: on ? (pl.list[0].approx ? 0.1 : 0.85) : 0 });
         if (pl.line) {
@@ -380,13 +407,14 @@
       pos += (now - last) * speed;
       last = now;
       if (pos >= total) { pos = total; playing = false; }
-      render(pos, true);
+      render(pos, true, flying);
+      camera(pos, true);
       playBtn.textContent = playing ? "❚❚ Pause" : "▶ Replay";
       if (playing) raf = requestAnimationFrame(frame);
     }
 
     function play() {
-      if (pos >= total) { pos = 0; prevPos = -1; map.closePopup(); render(0, false); }
+      if (pos >= total) { pos = 0; prevPos = -1; map.closePopup(); render(0, false); camera(0, false); }
       playing = true; last = performance.now();
       playBtn.textContent = "❚❚ Pause";
       playBtn.setAttribute("aria-label", "Pause the replay");
@@ -409,7 +437,7 @@
       var rect = track.getBoundingClientRect();
       var f = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
       pos = f * total; prevPos = pos;
-      render(pos, false);
+      render(pos, false); camera(pos, false);
       if (!playing) pause();
     }
     var dragging = false;
@@ -421,7 +449,7 @@
       if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         e.preventDefault();
         pos = Math.min(total, Math.max(0, pos + (e.key === "ArrowRight" ? step : -step))); prevPos = pos;
-        render(pos, false); if (!playing) pause();
+        render(pos, false); camera(pos, false); if (!playing) pause();
       }
     });
     render(total, false);

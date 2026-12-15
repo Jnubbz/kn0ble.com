@@ -18,7 +18,9 @@ gallery, or log section.
   lists them, `report.html` serves every `/field/<id>` (nginx rewrite) and
   draws the map, infographic, photos and log from JSON. Data and photos
   come from qsl-tracker (`/admin/field` there), proxied by nginx as
-  `/field/api/` and `/field/photos/`. Container only: GitHub Pages has no
+  `/field/api/` and `/field/photos/`.
+  `/field/latest` (302 to the newest report) and `/field/latest.png` (its
+  card image, for the QRZ bio) are proxied to qsl-tracker too. Container only: GitHub Pages has no
   backend, so the list there just says it couldn't load.
 - `services/wspr/` -- WSPR spot viewer at `/wspr/`. Flask app in its
   own container; see "WSPR viewer" below. Not part of GitHub Pages.

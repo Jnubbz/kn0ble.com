@@ -59,6 +59,13 @@
     }));
   }
 
+  function modeChips(modes) {
+    if (!modes || !modes.length) return null;
+    return el("ul", { "class": "fr-chips fr-modes", "aria-label": "Modes" }, modes.map(function (m) {
+      return el("li", { "class": "fr-chip fr-mode", text: m });
+    }));
+  }
+
   function validBadge(valid, days) {
     if (valid) return el("span", { "class": "fr-badge ok", title: "10 or more QSOs in a UTC day" }, ["✓ Valid activation"]);
     return el("span", { "class": "fr-badge short", title: "POTA needs 10 QSOs in one UTC day" }, ["Under 10 QSOs"]);
@@ -94,7 +101,7 @@
               el("h2", { text: r.title }),
               el("p", { "class": "fr-meta", text: [fmtDate(r.first), park.location].filter(Boolean).join(" · ") }),
               gear ? el("p", { "class": "fr-meta", text: gear }) : null,
-              bandChips(r.bands || []),
+              el("div", { "class": "fr-chip-rows" }, [bandChips(r.bands || []), modeChips(r.modes)]),
               el("div", { "class": "fr-card-stats" }, [
                 el("span", null, [el("b", { text: num(r.qsos) }), " QSOs"]),
                 r.states ? el("span", null, [el("b", { text: num(r.states) }), r.states === 1 ? " state" : " states"]) : null,

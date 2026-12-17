@@ -49,6 +49,8 @@
 .fr-badge.short { background: rgba(255,184,107,.15); color: #ffc98f; }
 .fr-chips { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; padding: 0; margin: 0; }
 .fr-chip { font-size: .75rem; font-weight: 600; padding: .08rem .45rem; border-radius: 5px; background: rgba(255,255,255,.06); border-left: 3px solid var(--c, var(--accent)); }
+.fr-chip-rows { display: flex; flex-direction: column; gap: .3rem; }
+.fr-mode { border-left: 0; border: 1px solid rgba(45,212,191,.45); background: transparent; color: #8fe3d4; letter-spacing: .04em; border-radius: 999px; padding: .05rem .5rem; }
 
 /* ---- Report page ---- */
 .fr-back { display: inline-block; margin-bottom: .75rem; font-size: .92rem; }
